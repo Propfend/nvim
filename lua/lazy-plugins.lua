@@ -5,11 +5,11 @@ require('lazy').setup({
 
     require 'plugins.kitty-scrollback',
 
-    require 'plugins.none-ls',
-
     require 'plugins.tiny-inline-diagnostic',
 
     require 'plugins.firenvim',
+
+    require 'plugins.dooing',
 
     require 'plugins.copilot-chat',
 
@@ -31,7 +31,7 @@ require('lazy').setup({
 
     require 'plugins.telescope',
 
-    require 'plugins.copilot',
+    -- require 'plugins.copilot',
 
     require 'plugins.lspconfig',
 
