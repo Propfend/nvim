@@ -9,6 +9,7 @@ local ensure_installed = {
     'lua',
     'luadoc',
     'markdown',
+    'p4',
     'python',
     'query',
     'rust',
@@ -16,6 +17,16 @@ local ensure_installed = {
     'vim',
     'vimdoc',
 }
+
+local function register_p4_parser()
+    require('nvim-treesitter.parsers').p4 = {
+        install_info = {
+            url = 'https://github.com/oxidecomputer/tree-sitter-p4',
+            revision = 'c31780d3f4a38d00e62d7d4ee0cd90856aeb47e0',
+            queries = 'queries',
+        },
+    }
+end
 
 local function start_treesitter(buffer, language)
     vim.treesitter.start(buffer, language)
@@ -69,7 +80,13 @@ return {
         build = ':TSUpdate',
 
         config = function()
+            vim.api.nvim_create_autocmd('User', {
+                pattern = 'TSUpdate',
+                callback = register_p4_parser,
+            })
+
             require('nvim-treesitter').install(ensure_installed)
+            require 'p4_syntax_diagnostics'
 
             vim.api.nvim_create_autocmd('FileType', {
                 callback = function(args)
