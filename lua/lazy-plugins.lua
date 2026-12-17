@@ -1,69 +1,73 @@
 require('lazy').setup({
     'NMAC427/guess-indent.nvim',
 
-    require 'plugins.gitsigns',
+    require('plugins.gitsigns'),
 
-    require 'plugins.kitty-scrollback',
+    require('plugins.whatsapp-nvim'),
 
-    require 'plugins.tiny-inline-diagnostic',
+    require('plugins.kitty-scrollback'),
 
-    require 'plugins.firenvim',
+    require('plugins.lincitation-nvim'),
 
-    require 'plugins.dooing',
+    require('plugins.tiny-inline-diagnostic'),
 
-    require 'plugins.copilot-chat',
+    require('plugins.firenvim'),
 
-    require 'plugins.surround',
+    require('plugins.copilot-chat'),
 
-    require 'plugins.term-edit',
+    require('plugins.surround'),
 
-    require 'plugins.git-conflict',
+    require('plugins.term-edit'),
 
-    require 'plugins.smear-cursor',
+    require('plugins.git-conflict'),
 
-    require 'plugins.nvim-fugitive',
+    require('plugins.smear-cursor'),
 
-    require 'plugins.markdown-preview',
+    require('plugins.nvim-fugitive'),
 
-    require 'plugins.gitsigns',
+    require('plugins.markdown-preview'),
 
-    require 'plugins.image',
+    require('plugins.gitsigns'),
 
-    require 'plugins.telescope',
+    require('plugins.image'),
+
+    require('plugins.img-clip'),
+
+    require('plugins.telescope'),
 
     -- require 'plugins.copilot',
 
-    require 'plugins.lspconfig',
+    require('plugins.lspconfig'),
 
-    require 'plugins.typescript-tools',
+    require('plugins.typescript-tools'),
 
-    require 'plugins.conform',
+    require('plugins.conform'),
 
-    require 'plugins.tokyonight',
+    require('plugins.tokyonight'),
 
-    require 'plugins.local-highlight',
+    require('plugins.local-highlight'),
 
-    require 'plugins.arduino-nvim',
+    require('plugins.arduino-nvim'),
 
-    require 'plugins.nvim-web-devicons',
+    require('plugins.nvim-web-devicons'),
 
-    require 'plugins.nvim-barbar',
+    require('plugins.nvim-barbar'),
 
-    require 'plugins.snacks',
+    require('plugins.snacks'),
 
-    require 'plugins.blink-cmp',
+    require('plugins.blink-cmp'),
 
-    require 'plugins.treesitter-context',
+    require('plugins.treesitter-context'),
 
     -- require 'plugins.mini',
 
-    require 'plugins.treesitter',
+    require('plugins.treesitter'),
 
-    require 'plugins.indent-line',
+    require('plugins.indent-line'),
 
-    require 'plugins.autopairs',
+    require('plugins.autopairs'),
 
-    require 'plugins.neo-tree',
+    require('plugins.neo-tree'),
 }, {
     ui = {
         icons = vim.g.have_nerd_font and {} or {
