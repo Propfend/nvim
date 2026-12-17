@@ -79,7 +79,7 @@ return {
                     ---@param bufnr? integer some lsp support methods only in specific files
                     ---@return boolean
                     local function client_supports_method(client, method, bufnr)
-                        if vim.fn.has 'nvim-0.11' == 1 then
+                        if vim.fn.has('nvim-0.11') == 1 then
                             return client:supports_method(method, bufnr)
                         else
                             return client.supports_method(method, { bufnr = bufnr })
@@ -111,7 +111,7 @@ return {
                             group = vim.api.nvim_create_augroup('kickstart-lsp-detach', { clear = true }),
                             callback = function(event2)
                                 vim.lsp.buf.clear_references()
-                                vim.api.nvim_clear_autocmds { group = 'kickstart-lsp-highlight', buffer = event2.buf }
+                                vim.api.nvim_clear_autocmds({ group = 'kickstart-lsp-highlight', buffer = event2.buf })
                             end,
                         })
                     else
@@ -120,7 +120,7 @@ return {
                             group = highlight_augroup,
                             callback = function()
                                 vim.lsp.buf.clear_references()
-                                local word = vim.fn.expand '<cword>'
+                                local word = vim.fn.expand('<cword>')
                                 if word ~= '' then
                                     vim.fn.matchadd('LspReferenceText', '\\V\\<' .. vim.fn.escape(word, '\\') .. '\\>', 10, -1)
                                 end
@@ -144,7 +144,7 @@ return {
                         vim.lsp.inlay_hint.enable(true, { bufnr = event.buf })
 
                         map('<leader>th', function()
-                            vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf })
+                            vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
                         end, '[T]oggle Inlay [H]ints')
 
                         vim.keymap.set('i', '<leader><Tab>', function()
@@ -156,13 +156,13 @@ return {
                             local nearest_dist = math.huge
 
                             for _, hint_entry in
-                                ipairs(vim.lsp.inlay_hint.get {
+                                ipairs(vim.lsp.inlay_hint.get({
                                     bufnr = bufnr,
                                     range = {
                                         start = { line = line, character = 0 },
                                         ['end'] = { line = line, character = 65535 },
                                     },
-                                })
+                                }))
                             do
                                 local inlay = hint_entry.inlay_hint
                                 if inlay and inlay.position then
@@ -205,10 +205,10 @@ return {
 
                     vim.keymap.set('n', 'gd', function()
                         local line = vim.api.nvim_get_current_line()
-                        local import_path = line:match '@import%s+[\'"]([^\'"]+)[\'"]'
-                            or line:match '@import%s+url%("([^"]+)"%)'
-                            or line:match "@import%s+url%('([^']+)'%)"
-                            or line:match '@import%s+url%(([^)]+)%)'
+                        local import_path = line:match('@import%s+[\'"]([^\'"]+)[\'"]')
+                            or line:match('@import%s+url%("([^"]+)"%)')
+                            or line:match("@import%s+url%('([^']+)'%)")
+                            or line:match('@import%s+url%(([^)]+)%)')
 
                         if import_path then
                             local dir = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ':h')
@@ -226,10 +226,12 @@ return {
                 end,
             })
 
-            vim.lsp.enable 'ast_grep'
+            vim.filetype.add({ extension = { p4 = 'p4' } })
+
+            vim.lsp.enable('ast_grep')
             -- Diagnostic Config
             -- See :help vim.diagnostic.Opts
-            vim.diagnostic.config {
+            vim.diagnostic.config({
                 severity_sort = true,
                 float = { border = 'rounded', source = 'if_many' },
                 underline = { severity = vim.diagnostic.severity.ERROR },
@@ -254,7 +256,7 @@ return {
                         return diagnostic_message[diagnostic.severity]
                     end,
                 },
-            }
+            })
 
             -- LSP servers and clients are able to communicate to each other what features they support.
             --  By default, Neovim doesn't support everything that is in the LSP specification.
@@ -346,7 +348,22 @@ return {
                         },
                     },
                 },
-
+                lincitation = {
+                    cmd = {
+                        '/home/ryoza/programming/lincitation/target/debug/lincitation',
+                        '--inference-server-address',
+                        '127.0.0.1:8080',
+                        '--model',
+                        'command-a-03-2025',
+                    },
+                    filetypes = { 'markdown', 'text', 'rust', 'p4' },
+                    root_markers = { 'Cargo.toml', '.git' },
+                },
+                p4analyzer = {
+                    cmd = { vim.fn.expand('~/.local/state/p4analyzer/bin/p4analyzer') },
+                    filetypes = { 'p4' },
+                    root_markers = { '.git' },
+                },
                 cssls = {
                     flags = {
                         debounce_text_changes = 150,
@@ -368,7 +385,7 @@ return {
                         '-cli',
                         'arduino-cli',
                         '-cli-config',
-                        vim.fn.expand '~/.arduino15/arduino-cli.yaml',
+                        vim.fn.expand('~/.arduino15/arduino-cli.yaml'),
                         '-fqbn',
                         'arduino:avr:uno',
                     },

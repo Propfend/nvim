@@ -1,4 +1,4 @@
-local namespace = vim.api.nvim_create_namespace 'p4_syntax_diagnostics'
+local namespace = vim.api.nvim_create_namespace('p4_syntax_diagnostics')
 
 local function describe_syntax_error(node)
     if node:missing() then

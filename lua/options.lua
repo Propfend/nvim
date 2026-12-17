@@ -22,7 +22,7 @@ vim.o.showmode = false
 
 vim.o.background = 'dark'
 
-vim.opt.whichwrap:append '<,>,h,l,[,]'
+vim.opt.whichwrap:append('<,>,h,l,[,]')
 
 vim.g.clipboard = {
     name = 'wl-clipboard',

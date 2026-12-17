@@ -86,7 +86,7 @@ return {
             })
 
             require('nvim-treesitter').install(ensure_installed)
-            require 'p4_syntax_diagnostics'
+            require('p4_syntax_diagnostics')
 
             vim.api.nvim_create_autocmd('FileType', {
                 callback = function(args)

@@ -9,6 +9,7 @@ node_modules: package.json
 .PHONY: lint
 lint: node_modules
 	nix shell nixpkgs#luajitPackages.luacheck --command luacheck .
+	node_modules/.bin/stylua --check .
 
 .PHONY: fmt
 fmt: node_modules

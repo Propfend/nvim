@@ -3,28 +3,28 @@ vim.g.maplocalleader = ' '
 
 vim.g.have_nerd_font = true
 
-require 'options'
+require('options')
 
-require 'keymaps'
+require('keymaps')
 
-require 'lazy-bootstrap'
+require('lazy-bootstrap')
 
-require 'lazy-plugins'
+require('lazy-plugins')
 
-vim.diagnostic.config {
+vim.diagnostic.config({
     virtual_text = {
         prefix = '',
     },
     signs = true,
     underline = false,
     update_in_insert = true,
-}
+})
 
-vim.lsp.log.set_level 'trace'
-local builtin = require 'telescope.builtin'
+vim.lsp.log.set_level('trace')
+local builtin = require('telescope.builtin')
 vim.keymap.set('n', '<leader>f', builtin.live_grep, { desc = 'Telescope find files' })
 
-vim.cmd.colorscheme 'tokyonight'
+vim.cmd.colorscheme('tokyonight')
 
 -- vim.cmd [[
 --   highlight Normal guibg=none
@@ -34,9 +34,9 @@ vim.cmd.colorscheme 'tokyonight'
 -- ]]
 
 local function compile_and_upload_arduino_sketch()
-    vim.cmd 'w'
-    vim.cmd 'InoCheck'
-    vim.cmd 'InoUpload'
+    vim.cmd('w')
+    vim.cmd('InoCheck')
+    vim.cmd('InoUpload')
 end
 
 vim.keymap.set('n', '<leader>a', compile_and_upload_arduino_sketch, {
@@ -45,8 +45,8 @@ vim.keymap.set('n', '<leader>a', compile_and_upload_arduino_sketch, {
     desc = 'Save, compile and upload arduino sketch',
 })
 
-vim.cmd [[let g:terraform_fmt_on_save=1]]
-vim.cmd [[let g:terraform_align=1]]
+vim.cmd([[let g:terraform_fmt_on_save=1]])
+vim.cmd([[let g:terraform_align=1]])
 -- local events = { 'BufEnter', 'BufWritePost', 'CursorMoved' }
 --
 -- local my_group = vim.api.nvim_create_augroup('NvimListeners', { clear = true })

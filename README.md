@@ -16,7 +16,7 @@ Requirements
 | [git](https://git-scm.com/) | lazy.nvim clones plugins |
 | [gcc](https://gcc.gnu.org/) | compiles treesitter parsers and native plugin builds |
 | [make](https://www.gnu.org/software/make/) | builds [telescope-fzf-native](https://github.com/nvim-telescope/telescope-fzf-native.nvim) and [CopilotChat](https://github.com/CopilotC-Nvim/CopilotChat.nvim) tiktoken |
-| [curl](https://curl.se/) | [plenary.curl](https://github.com/nvim-lua/plenary.nvim) posts to the inference server |
+| [curl](https://curl.se/) | [img-clip.nvim](https://github.com/HakonHarnes/img-clip.nvim) downloads pasted image links |
 | [ripgrep](https://github.com/BurntSushi/ripgrep) | [telescope](https://github.com/nvim-telescope/telescope.nvim) live grep |
 | [fd](https://github.com/sharkdp/fd) | telescope file finding |
 | [node](https://nodejs.org/) + [npm](https://www.npmjs.com/) | [copilot.vim](https://github.com/github/copilot.vim), [markdown-preview](https://github.com/iamcco/markdown-preview.nvim), [typescript-tools](https://github.com/pmizio/typescript-tools.nvim) |
@@ -36,6 +36,7 @@ Requirements
 | [nixd](https://github.com/nix-community/nixd) | `nixd` | nix |
 | [arduino-language-server](https://github.com/arduino/arduino-language-server) | `arduino-language-server` | arduino |
 | [typescript](https://www.typescriptlang.org/) 5.x | `tsserver` | ts, tsx, js, jsx |
+| [lincitation](https://github.com/lincitation/lincitation) | `lincitation` | markdown, text, rust, p4 |
 
 ### Formatters
 
@@ -107,18 +108,6 @@ make clean
 
 Tests live inside the files they cover, guarded by `if describe then` so they
 only run under busted. 
-
-Conversational diagnostics
---------------------------
-
-Example:
-
-```
-:PromptLSP flag every occurrence of the word I with warning severity
-```
-
-This commands sends the buffer contents to `http://127.0.0.1:8080` by default (you can change that through `vim.g.none_ls_inference_server_address` var, in `lua/conversational-diagnostics-builder/request_diagnostics_from_inference_server.lua`) as an OpenAI-compatible `/v1/chat/completions` request, with the diagnostics JSON schema in
-`response_format`.
 
 Manual installation
 -------------------

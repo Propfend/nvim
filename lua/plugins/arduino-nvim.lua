@@ -8,7 +8,7 @@ return {
         vim.api.nvim_create_autocmd('FileType', {
             pattern = 'arduino',
             callback = function()
-                require 'Arduino-Nvim'
+                require('Arduino-Nvim')
             end,
         })
     end,

@@ -9,7 +9,7 @@ return {
                 'L3MON4D3/LuaSnip',
                 version = '2.*',
                 build = (function()
-                    if vim.fn.has 'win32' == 1 or vim.fn.executable 'make' == 0 then
+                    if vim.fn.has('win32') == 1 or vim.fn.executable('make') == 0 then
                         return
                     end
                     return 'make install_jsregexp'
@@ -23,25 +23,25 @@ return {
                     },
                 },
                 config = function()
-                    local ls = require 'luasnip'
+                    local ls = require('luasnip')
                     local t = ls.text_node
                     local i = ls.insert_node
 
                     ls.add_snippets('html', {
                         ls.snippet('!', {
-                            t { '<!DOCTYPE html>', '<html lang="' },
+                            t({ '<!DOCTYPE html>', '<html lang="' }),
                             i(1, 'en'),
-                            t {
+                            t({
                                 '">',
                                 '<head>',
                                 '\t<meta charset="UTF-8" />',
                                 '\t<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
                                 '\t<title>',
-                            },
+                            }),
                             i(2, 'Document'),
-                            t { '</title>', '</head>', '<body>', '\t' },
+                            t({ '</title>', '</head>', '<body>', '\t' }),
                             i(3),
-                            t { '', '</body>', '</html>' },
+                            t({ '', '</body>', '</html>' }),
                         }),
                     })
                 end,
@@ -79,7 +79,7 @@ return {
                         end
 
                         if vim.fn['copilot#GetDisplayedSuggestion']().text ~= '' then
-                            vim.api.nvim_feedkeys(vim.fn['copilot#Accept'] '', 'i', true)
+                            vim.api.nvim_feedkeys(vim.fn['copilot#Accept'](''), 'i', true)
 
                             return true
                         end

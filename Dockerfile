@@ -1,11 +1,10 @@
 FROM ubuntu:24.04
 
+
 ENV DEBIAN_FRONTEND=noninteractive
 ENV LANG=en_US.UTF-8
 ENV NVIM_DOCKERFILE_SHELL=zsh
 ENV PATH="/home/linuxbrew/.linuxbrew/bin:/root/.nix-profile/bin:${PATH}"
-ENV LUA_PATH=".luarocks/share/lua/5.1/?.lua;.luarocks/share/lua/5.1/?/init.lua;lua/?.lua;lua/?/init.lua;;"
-ENV LUA_CPATH=".luarocks/lib/lua/5.1/?.so;;"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         build-essential \
@@ -18,10 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         golang-go \
         gopls \
         imagemagick \
-        libluajit-5.1-dev \
         locales \
-        luajit \
-        luarocks \
         nix-bin \
         nodejs \
         npm \
@@ -78,8 +74,6 @@ RUN npm install -g --prefix /opt/ast-grep @ast-grep/cli \
 RUN pip3 install --break-system-packages \
         black \
         isort
-
-RUN luarocks --lua-version=5.1 install luacheck
 
 RUN curl -fsSL https://github.com/arduino/arduino-language-server/releases/download/0.7.7/arduino-language-server_0.7.7_Linux_64bit.tar.gz \
         -o /tmp/arduino-ls.tar.gz \

@@ -26,7 +26,7 @@ vim.keymap.set('i', '<C-Tab>', 'copilot#Accept("\\<CR>")', {
 })
 
 vim.keymap.set({ 'i', 'n' }, '<leader>q', function()
-    local pattern = vim.fn.getreg '/'
+    local pattern = vim.fn.getreg('/')
     if pattern == '' then
         vim.notify('No active search pattern', vim.log.levels.WARN)
         return
@@ -51,7 +51,7 @@ vim.keymap.set('t', '<Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode', uniqu
 local function move_terminal_cursor(motion, escape_sequence)
     return function()
         vim.cmd('normal! ' .. motion)
-        if vim.fn.line '.' == vim.fn.line '$' then
+        if vim.fn.line('.') == vim.fn.line('$') then
             vim.fn.chansend(vim.b.terminal_job_id, escape_sequence)
         end
     end
@@ -61,7 +61,7 @@ vim.api.nvim_create_autocmd('TermOpen', {
     desc = 'Start terminal buffers in Normal mode, so insert mode requires pressing i',
     group = vim.api.nvim_create_augroup('terminal-normal-mode', { clear = true }),
     callback = function(args)
-        vim.cmd 'stopinsert'
+        vim.cmd('stopinsert')
         vim.keymap.set('n', 'j', move_terminal_cursor('h', '\27[D'), {
             buffer = args.buf,
             desc = 'Move cursor left, keeping the live shell cursor in sync',
@@ -97,10 +97,10 @@ local function find_source_lsp_client()
         local win_config = vim.api.nvim_win_get_config(win)
         if win_config.relative == '' then
             local buf = vim.api.nvim_win_get_buf(win)
-            local clients = vim.lsp.get_clients { bufnr = buf }
+            local clients = vim.lsp.get_clients({ bufnr = buf })
 
             for _, client in ipairs(clients) do
-                if client:supports_method 'workspace/symbol' then
+                if client:supports_method('workspace/symbol') then
                     return client, buf
                 end
             end
@@ -139,12 +139,12 @@ end
 
 vim.keymap.set('n', 'K', function()
     if not is_floating_window() then
-        vim.lsp.buf.hover { border = 'rounded' }
+        vim.lsp.buf.hover({ border = 'rounded' })
 
         return
     end
 
-    local word = vim.fn.expand '<cword>'
+    local word = vim.fn.expand('<cword>')
     if word == '' then
         return
     end
@@ -202,7 +202,7 @@ vim.keymap.set('n', 'gd', function()
         return
     end
 
-    local word = vim.fn.expand '<cword>'
+    local word = vim.fn.expand('<cword>')
     if word == '' then
         return
     end
@@ -222,7 +222,7 @@ vim.keymap.set('n', 'gr', function()
         return
     end
 
-    local word = vim.fn.expand '<cword>'
+    local word = vim.fn.expand('<cword>')
     if word == '' then
         return
     end
@@ -252,7 +252,7 @@ vim.api.nvim_create_autocmd('FileType', {
 vim.keymap.set('n', 'h', '<Nop>', { unique = true })
 
 vim.keymap.set('v', '<leader>w', function()
-    local tag = vim.fn.input 'HTML tag: '
+    local tag = vim.fn.input('HTML tag: ')
     if tag == '' then
         return
     end
@@ -275,7 +275,7 @@ if vim.g.started_by_firenvim == true then
         pattern = '*',
         callback = function()
             vim.fn.timer_start(15, function()
-                vim.cmd 'startinsert'
+                vim.cmd('startinsert')
             end)
         end,
     })
@@ -284,8 +284,8 @@ if vim.g.started_by_firenvim == true then
         pattern = '*',
         callback = function()
             local current_buffer_name = vim.api.nvim_buf_get_name(0)
-            local document_file_extension = current_buffer_name:match '([%a%d]+)$'
-            local buffer_filetype = document_file_extension and vim.filetype.match { filename = 'buffer.' .. document_file_extension }
+            local document_file_extension = current_buffer_name:match('([%a%d]+)$')
+            local buffer_filetype = document_file_extension and vim.filetype.match({ filename = 'buffer.' .. document_file_extension })
 
             if buffer_filetype then
                 local new_buffer_name = ('%s.%s'):format(current_buffer_name, document_file_extension)
