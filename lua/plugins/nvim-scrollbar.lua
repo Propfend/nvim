@@ -6,7 +6,7 @@ return {
         },
         lazy = false,
         config = function()
-            require('scrollbar').setup {
+            require('scrollbar').setup({
                 show = true,
                 set_highlights = true,
                 handle = {
@@ -34,8 +34,8 @@ return {
                     search = true,
                     ale = false,
                 },
-            }
-            require('scrollbar.handlers.search').setup {}
+            })
+            require('scrollbar.handlers.search').setup({})
 
             local word_handler_name = 'word_highlight'
             local word_pattern = nil
@@ -74,8 +74,8 @@ return {
                     return
                 end
 
-                local word = vim.fn.expand '<cword>'
-                local is_valid = word ~= '' and word:match '^[%w_]+$' and #word >= 2
+                local word = vim.fn.expand('<cword>')
+                local is_valid = word ~= '' and word:match('^[%w_]+$') and #word >= 2
 
                 if not is_valid then
                     if word_pattern ~= nil then

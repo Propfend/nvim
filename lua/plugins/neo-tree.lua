@@ -27,7 +27,7 @@ return {
             {
                 event = 'vim_diagnostic_changed',
                 handler = function()
-                    require('neo-tree.sources.manager').refresh 'filesystem'
+                    require('neo-tree.sources.manager').refresh('filesystem')
                 end,
             },
         },
@@ -75,7 +75,7 @@ return {
             callback = function()
                 vim.schedule(function()
                     if package.loaded['neo-tree'] then
-                        require('neo-tree.sources.manager').refresh 'filesystem'
+                        require('neo-tree.sources.manager').refresh('filesystem')
                     end
                 end)
             end,
