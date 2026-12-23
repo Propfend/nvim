@@ -25,6 +25,7 @@ local function register_p4_parser()
             revision = 'c31780d3f4a38d00e62d7d4ee0cd90856aeb47e0',
             queries = 'queries',
         },
+        tier = 2,
     }
 end
 

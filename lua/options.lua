@@ -71,16 +71,21 @@ vim.o.confirm = true
 
 vim.o.autoread = true
 
-local checktime_timer = vim.uv.new_timer()
-checktime_timer:start(
-    1000,
-    1000,
-    vim.schedule_wrap(function()
-        if vim.fn.mode() ~= 'c' and vim.api.nvim_get_mode().blocking == false then
-            vim.cmd.checktime()
-        end
-    end)
-)
+local checktime_timer, timer_error = vim.uv.new_timer()
+
+if checktime_timer then
+    checktime_timer:start(
+        1000,
+        1000,
+        vim.schedule_wrap(function()
+            if vim.fn.mode() ~= 'c' and vim.api.nvim_get_mode().blocking == false then
+                vim.cmd.checktime()
+            end
+        end)
+    )
+else
+    vim.notify('Could not start the checktime timer: ' .. timer_error, vim.log.levels.ERROR)
+end
 
 vim.api.nvim_create_autocmd('FileChangedShellPost', {
     desc = 'Notify when a buffer is reloaded from disk',

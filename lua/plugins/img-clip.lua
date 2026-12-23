@@ -77,7 +77,12 @@ local function plain_template(context)
 end
 
 local function neo_tree_target_directory()
-    local node = require('neo-tree.sources.manager').get_state_for_window().tree:get_node()
+    local state = require('neo-tree.sources.manager').get_state_for_window()
+    local node = state and state.tree:get_node()
+
+    if not node then
+        return vim.fn.getcwd()
+    end
 
     if node.type == 'directory' then
         return node.path
@@ -91,7 +96,7 @@ local function neo_tree_template(context)
     local destination_path = vim.fs.joinpath(neo_tree_target_directory(), context.file_name)
 
     if source_path ~= destination_path then
-        local copied, copy_error = vim.uv.fs_copyfile(source_path, destination_path, { excl = true })
+        local copied, copy_error = vim.uv.fs_copyfile(source_path, destination_path, { excl = true, ficlone = false, ficlone_force = false })
 
         if not copied then
             vim.notify('img-clip: ' .. copy_error, vim.log.levels.ERROR)
